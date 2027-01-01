@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>REDDA</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="sky">
+
+<div class="splash" id="splash" aria-hidden="true">
+  <img src="assets/icon.png" alt="">
+  <b><span>R</span><span>E</span><span>D</span><span>D</span><span>A</span></b>
+</div>
+
+<div class="app">
+  <header class="scene" id="scene">
+    <div class="titlebar">
+      <span class="wordmark"><img src="assets/icon.png" alt="">redda</span>
+      <span class="win-btns">
+        <button id="minBtn" title="Minimize" aria-label="Minimize"><svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg></button>
+        <button id="closeBtn" title="Hide to tray" aria-label="Hide to tray"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+      </span>
+    </div>
+    <div class="sun"></div>
+    <div class="cloud c1"></div><div class="cloud c2"></div>
+    <p class="bubble" id="bubble" aria-live="polite">Hi! I'm Redda.</p>
+    <div class="hill back"></div><div class="hill front"></div>
+    <div class="garden" id="garden" aria-label="Flowers grown today"></div>
+
+    <button class="pet" id="pet" aria-label="Pet Redda">
+      <svg viewBox="0 0 120 120" id="petSvg">
+        <ellipse class="shadow" cx="60" cy="112" rx="31" ry="5"/>
+        <g class="body">
+          <g class="sprout">
+            <path d="M60 30C60 22 60 18 62 13" class="stem"/>
+            <path d="M62 15C69 2 84 4 88 8C83 19 70 22 62 15Z" class="leaf"/>
+            <path d="M60 19C54 9 43 10 39 13C43 22 53 25 60 19Z" class="leaf two"/>
+          </g>
+          <ellipse class="foot" cx="45" cy="106" rx="10" ry="6"/><ellipse class="foot" cx="75" cy="106" rx="10" ry="6"/>
+          <path class="skin" d="M60 28C91 28 104 52 104 74C104 97 86 107 60 107C34 107 16 97 16 74C16 52 29 28 60 28Z"/>
+          <ellipse class="belly" cx="60" cy="88" rx="26" ry="16"/>
+          <ellipse class="shine" cx="39" cy="47" rx="10" ry="6" transform="rotate(-35 39 47)"/>
+          <path class="arm left" d="M21 74C10 76 9 88 17 90"/><path class="arm right" d="M99 74C110 76 111 88 103 90"/>
+          <ellipse class="blush" cx="31" cy="77" rx="8" ry="5"/><ellipse class="blush" cx="89" cy="77" rx="8" ry="5"/>
+          <g class="eyes-open">
+            <g class="blink">
+              <ellipse cx="44" cy="65" rx="8" ry="10" class="eye"/><ellipse cx="76" cy="65" rx="8" ry="10" class="eye"/>
+              <g class="pupils"><circle cx="47" cy="61" r="3.2" class="glint"/><circle cx="79" cy="61" r="3.2" class="glint"/><circle cx="42" cy="69" r="1.5" class="glint"/><circle cx="74" cy="69" r="1.5" class="glint"/></g>
+            </g>
+          </g>
+          <g class="eyes-happy line"><path d="M36 67q8-11 16 0M68 67q8-11 16 0"/></g>
+          <g class="eyes-sleep line"><path d="M36 64q8 8 16 0M68 64q8 8 16 0"/></g>
+          <g class="brows line"><path d="M36 52l13-5M84 52l-13-5"/></g>
+          <path class="mouth smile" d="M52 77q8 9 16 0"/>
+          <path class="mouth open" d="M50 76q10 18 20 0z"/>
+          <path class="mouth wobble" d="M51 82q5-5 9 0t9 0"/>
+        </g>
+        <g class="zzz"><text x="92" y="42">z</text><text x="101" y="30">z</text><text x="109" y="18">z</text></g>
+      </svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="view active" id="view-tasks">
+      <div class="filters">
+        <div class="seg" role="group" aria-label="Show tasks">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="todo">To do</button>
+          <button class="filter" data-filter="done">Done</button>
+        </div>
+        <input id="searchInput" type="search" placeholder="Search" aria-label="Search tasks">
+      </div>
+      <div id="notesList"></div>
+      <div class="empty" id="emptyState"><div class="seed"></div><b id="emptyTitle"></b><span id="emptyText"></span></div>
+    </section>
+
+    <section class="view" id="view-widgets">
+      <div class="widget goal">
+        <svg class="ring" viewBox="0 0 80 80"><circle cx="40" cy="40" r="32"/><circle cx="40" cy="40" r="32" id="ringFill"/></svg>
+        <div class="ring-num" id="goalNum">0/3</div>
+        <div><h3>Today's flowers</h3><p id="goalText"></p></div>
+      </div>
+      <div class="widget-row">
+        <div class="widget streak">
+          <svg class="flame" viewBox="0 0 40 48"><path d="M20 2C24 12 37 18 37 31C37 40 30 46 20 46S3 40 3 31C3 23 9 19 11 13C14 16 15 19 15 21C20 17 22 10 20 2Z"/><path class="inner" d="M20 24C22 30 28 32 28 37C28 41 25 44 20 44S12 41 12 37C12 32 18 30 20 24Z"/></svg>
+          <b id="streakNum">0</b><p id="streakText">day streak</p>
+        </div>
+        <div class="widget focus">
+          <b id="timerText">25:00</b>
+          <p>Focus time</p>
+          <div class="btn-row"><button class="chunky mint small" id="timerBtn">Start</button><button class="chunky white small" id="timerReset">Reset</button></div>
+          <div class="chips" id="timerChips"><button data-min="5">5 min</button><button data-min="15">15</button><button data-min="25" class="on">25</button></div>
+        </div>
+      </div>
+      <div class="widget water">
+        <div class="water-head"><h3>Water break</h3><p id="waterText"></p></div>
+        <div class="cups" id="cups"></div>
+      </div>
+      <div class="widget week"><h3>Your week</h3><div class="bars" id="weekBars"></div></div>
+    </section>
+
+    <section class="view" id="view-settings">
+      <h3 class="set-title">Sky colour</h3>
+      <div class="theme-row">
+        <button class="theme-dot" data-theme="sky" aria-label="Sky"></button>
+        <button class="theme-dot" data-theme="lavender" aria-label="Lavender"></button>
+        <button class="theme-dot" data-theme="rose" aria-label="Rose"></button>
+        <button class="theme-dot" data-theme="mint" aria-label="Mint"></button>
+      </div>
+      <label class="setting"><span><b>Keep on top</b><small>Float above other windows</small></span><input type="checkbox" class="switch" id="topToggle"></label>
+      <label class="setting"><span><b>Start with Windows</b><small>Open Redda when you sign in</small></span><input type="checkbox" class="switch" id="launchToggle"></label>
+      <label class="setting"><span><b>Sounds</b><small>Pops, chimes and reminder sound</small></span><input type="checkbox" class="switch" id="soundToggle"></label>
+      <label class="setting"><span><b>Compact tasks</b><small>Hide details to fit more</small></span><input type="checkbox" class="switch" id="compactToggle"></label>
+      <label class="setting"><span><b>Flowers per day</b><small>Your daily goal</small></span><select id="goalSelect"><option>1</option><option>2</option><option>3</option><option>5</option><option>8</option></select></label>
+      <p class="hint">Everything is saved on this computer only.</p>
+    </section>
+  </main>
+
+  <form class="composer" id="quickForm">
+    <input id="quickInput" maxlength="100" placeholder="Plant a new task…" aria-label="New task">
+    <button type="button" class="chunky white icon" id="addBtn" title="Add with details (Ctrl+N)" aria-label="Add with details"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="4"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></button>
+    <button type="submit" class="chunky pink icon" title="Add task" aria-label="Add task"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  </form>
+
+  <nav class="dock">
+    <button class="tab active" data-view="tasks"><svg viewBox="0 0 24 24"><path d="M12 21v-9M12 12C12 7 8 5 4 5c0 5 3 7 8 7ZM12 10c0-4 3-7 8-7 0 5-3 7-8 7Z"/></svg>Tasks</button>
+    <button class="tab" data-view="widgets"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="3"/><rect x="13" y="3" width="8" height="8" rx="3"/><rect x="3" y="13" width="8" height="8" rx="3"/><rect x="13" y="13" width="8" height="8" rx="3"/></svg>Widgets</button>
+    <button class="tab" data-view="settings"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>Settings</button>
+  </nav>
+</div>
+
+<div class="backdrop" id="editorBackdrop">
+  <form class="sheet" id="editorForm" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <h2 id="editorTitle">New task</h2>
+    <input id="noteTitle" maxlength="100" placeholder="What do you need to remember?" aria-label="Task">
+    <textarea id="noteBody" rows="2" placeholder="Details (optional)" aria-label="Details"></textarea>
+    <div class="picker" id="stickerPick" role="group" aria-label="Sticker"></div>
+    <div class="picker" id="colorPick" role="group" aria-label="Colour"></div>
+    <label class="field">Due<input type="datetime-local" id="noteDue"></label>
+    <div class="chips" id="dueChips"><button type="button" data-due="hour">In 1 hour</button><button type="button" data-due="tonight">Tonight</button><button type="button" data-due="tomorrow">Tomorrow</button><button type="button" data-due="none">No date</button></div>
+    <label class="setting"><span><b>Remind me</b><small>Notification at the due time</small></span><input type="checkbox" class="switch" id="noteReminder"></label>
+    <div class="sheet-actions"><button type="button" class="chunky white" id="cancelBtn">Cancel</button><button type="submit" class="chunky mint">Save task</button></div>
+  </form>
+</div>
+
+<div class="context-menu" id="contextMenu" role="menu"><button id="editContext">Edit task</button><button id="toggleContext">Mark as done</button><button class="danger" id="deleteContext">Delete task</button></div>
+<div class="toast" id="toast" role="status"><span id="toastText"></span><button id="toastAction" hidden>Undo</button></div>
+<div class="fx" id="fx" aria-hidden="true"></div>
+<script src="app.js"></script>
+</body>
+</html>
