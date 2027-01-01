@@ -25,3 +25,17 @@ To run without building: after `npm install`, double-click `RUN_REDDA.bat`.
 - The focus timer resets if you quit the app.
 - The streak and weekly chart start counting from version 2.
 - Fonts (Fredoka, Nunito; SIL Open Font License) are included, so it works offline.
+## Group Details
+
+**Group Name:** REDDA AI
+
+**Total Members:** 3
+
+### Group Members
+
+| Roll Number | Name |
+|---|---|
+| F25BARIN1M01137 | Saad Zaheer |
+| F25BARIN1M01322 | Dawar Butt |
+| F25BARIN1M01400 | Abdullah Irfan |
+
